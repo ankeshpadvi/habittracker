@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Habit & Finance Tracker</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Track your habits and manage finances with advanced analytics">
+    <meta name="theme-color" content="#9333ea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="HabitTracker">
+    <meta name="application-name" content="Habit & Finance Tracker">
+    <meta name="msapplication-TileColor" content="#9333ea">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="72x72" href="/icons/icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="96x96" href="/icons/icon-96x96.png">
+    <link rel="apple-touch-icon" sizes="128x128" href="/icons/icon-128x128.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="384x384" href="/icons/icon-384x384.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Mobile Optimization -->
+    <style>
+        /* Prevent zoom on input focus on iOS */
+        @supports (-webkit-touch-callout: none) {
+            input[type="text"],
+            input[type="number"],
+            input[type="date"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+        
+        /* Safe area insets for notched phones */
+        body {
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+        
+        /* Hide scrollbar on mobile */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Prevent text selection on mobile */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Touch feedback */
+        .touch-feedback:active {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                max-width: 100%;
+            }
+            
+            .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid-cols-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .text-4xl {
+                font-size: 2rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.5rem;
+            }
+            
+            .p-6 {
+                padding: 1rem;
+            }
+            
+            .gap-6 {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-check-circle text-purple-600 mr-2"></i>
+                Habit Tracker
+            </h1>
+            <p class="text-gray-600">Build good habits, one day at a time</p>
+        </header>
+
+        <main>
+            <!-- View Switcher -->
+            <section class="bg-white rounded-lg shadow-md p-4 mb-6">
+                <div class="flex flex-wrap gap-2 justify-center">
+                    <button 
+                        onclick="switchView('daily')" 
+                        id="dailyViewBtn"
+                        class="view-btn px-4 py-2 rounded-lg font-medium transition-colors bg-purple-600 text-white"
+                    >
+                        <i class="fas fa-calendar-day mr-2"></i>Daily
+                    </button>
+                    <button 
+                        onclick="switchView('weekly')" 
+                        id="weeklyViewBtn"
+                        class="view-btn px-4 py-2 rounded-lg font-medium transition-colors bg-gray-200 text-gray-700 hover:bg-gray-300"
+                    >
+                        <i class="fas fa-calendar-week mr-2"></i>Weekly
+                    </button>
+                    <button 
+                        onclick="switchView('monthly')" 
+                        id="monthlyViewBtn"
+                        class="view-btn px-4 py-2 rounded-lg font-medium transition-colors bg-gray-200 text-gray-700 hover:bg-gray-300"
+                    >
+                        <i class="fas fa-calendar-alt mr-2"></i>Monthly
+                    </button>
+                    <button 
+                        onclick="switchView('analytics')" 
+                        id="analyticsViewBtn"
+                        class="view-btn px-4 py-2 rounded-lg font-medium transition-colors bg-gray-200 text-gray-700 hover:bg-gray-300"
+                    >
+                        <i class="fas fa-chart-line mr-2"></i>Analytics
+                    </button>
+                    <button 
+                        onclick="switchView('finance')" 
+                        id="financeViewBtn"
+                        class="view-btn px-4 py-2 rounded-lg font-medium transition-colors bg-gray-200 text-gray-700 hover:bg-gray-300"
+                    >
+                        <i class="fas fa-wallet mr-2"></i>Finance
+                    </button>
+                </div>
+            </section>
+
+            <!-- Daily View -->
+            <div id="dailyView" class="view-content">
+                <!-- Add Habit Section -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Add New Habit</h2>
+                    <div class="flex gap-3">
+                        <input 
+                            type="text" 
+                            id="habitInput" 
+                            placeholder="Enter a new habit..." 
+                            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        >
+                        <select 
+                            id="categorySelect" 
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        >
+                            <option value="health">🏃 Health</option>
+                            <option value="learning">📚 Learning</option>
+                            <option value="productivity">💼 Productivity</option>
+                            <option value="personal">🌟 Personal</option>
+                            <option value="other">📌 Other</option>
+                        </select>
+                        <button 
+                            onclick="addHabit()" 
+                            class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                        >
+                            <i class="fas fa-plus mr-2"></i>Add
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Habits List -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Your Habits</h2>
+                    <div id="habitsList" class="space-y-3">
+                        <!-- Habits will be dynamically added here -->
+                    </div>
+                    <div id="emptyState" class="text-center py-8 text-gray-500">
+                        <i class="fas fa-clipboard-list text-4xl mb-3"></i>
+                        <p>No habits yet. Start by adding your first habit!</p>
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Statistics</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center p-4 bg-purple-50 rounded-lg">
+                            <div class="text-2xl font-bold text-purple-600" id="totalHabits">0</div>
+                            <div class="text-gray-600">Total Habits</div>
+                        </div>
+                        <div class="text-center p-4 bg-green-50 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600" id="completedToday">0</div>
+                            <div class="text-gray-600">Completed Today</div>
+                        </div>
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600" id="currentStreak">0</div>
+                            <div class="text-gray-600">Current Streak</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Weekly View -->
+            <div id="weeklyView" class="view-content hidden">
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Weekly View</h2>
+                        <div class="flex gap-2">
+                            <button onclick="navigateWeek(-1)" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="weekRange" class="px-3 py-1 font-medium"></span>
+                            <button onclick="navigateWeek(1)" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="weeklyCalendar" class="grid grid-cols-8 gap-2">
+                        <!-- Weekly calendar will be generated here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Monthly View -->
+            <div id="monthlyView" class="view-content hidden">
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Monthly View</h2>
+                        <div class="flex gap-2">
+                            <button onclick="navigateMonth(-1)" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="currentMonth" class="px-3 py-1 font-medium"></span>
+                            <button onclick="navigateMonth(1)" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="monthlyCalendar" class="grid grid-cols-7 gap-2">
+                        <!-- Monthly calendar will be generated here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="analyticsView" class="view-content hidden">
+                <!-- Analytics Summary Cards -->
+                <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Overall Completion</p>
+                                <p class="text-2xl font-bold text-purple-600" id="overallCompletion">0%</p>
+                            </div>
+                            <i class="fas fa-chart-pie text-purple-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Best Day</p>
+                                <p class="text-lg font-bold text-green-600" id="bestDay">-</p>
+                            </div>
+                            <i class="fas fa-trophy text-green-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Total Completions</p>
+                                <p class="text-2xl font-bold text-blue-600" id="totalCompletions">0</p>
+                            </div>
+                            <i class="fas fa-check-double text-blue-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Avg. Daily Rate</p>
+                                <p class="text-2xl font-bold text-orange-600" id="avgDailyRate">0%</p>
+                            </div>
+                            <i class="fas fa-chart-line text-orange-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Time Period Selector -->
+                <section class="bg-white rounded-lg shadow-md p-4 mb-6">
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <button onclick="updateAnalyticsPeriod('7days')" class="period-btn px-4 py-2 bg-purple-600 text-white rounded-lg">7 Days</button>
+                        <button onclick="updateAnalyticsPeriod('30days')" class="period-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">30 Days</button>
+                        <button onclick="updateAnalyticsPeriod('90days')" class="period-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">90 Days</button>
+                        <button onclick="updateAnalyticsPeriod('all')" class="period-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">All Time</button>
+                    </div>
+                </section>
+
+                <!-- Detailed Analytics Charts -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Performance Analysis</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Completion Trend</h3>
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Habit Performance Comparison</h3>
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Weekly Heat Map</h3>
+                            <canvas id="heatMapChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Day of Week Analysis</h3>
+                            <canvas id="dayOfWeekChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Category Breakdown -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Category Analysis</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Category Distribution</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Category Success Rates</h3>
+                            <canvas id="categorySuccessChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Category Trends</h3>
+                            <canvas id="categoryTrendChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Habit Insights -->
+                <section class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Habit Insights & Predictions</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Streak Analysis</h3>
+                            <canvas id="streakAnalysisChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Completion Predictions</h3>
+                            <canvas id="predictionChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Insights Summary -->
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                        <h3 class="text-lg font-medium text-blue-800 mb-2">📊 Key Insights</h3>
+                        <div id="insightsSummary" class="text-sm text-blue-700">
+                            <!-- Insights will be dynamically generated -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Finance Tracker View -->
+            <div id="financeView" class="view-content hidden">
+                <!-- Finance Summary Cards -->
+                <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Total Balance</p>
+                                <p class="text-2xl font-bold text-green-600" id="totalBalance">₹0</p>
+                            </div>
+                            <i class="fas fa-balance-scale text-green-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Monthly Income</p>
+                                <p class="text-2xl font-bold text-blue-600" id="monthlyIncome">₹0</p>
+                            </div>
+                            <i class="fas fa-arrow-up text-blue-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Monthly Expenses</p>
+                                <p class="text-2xl font-bold text-red-600" id="monthlyExpenses">₹0</p>
+                            </div>
+                            <i class="fas fa-arrow-down text-red-500 text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Savings Rate</p>
+                                <p class="text-2xl font-bold text-purple-600" id="savingsRate">0%</p>
+                            </div>
+                            <i class="fas fa-piggy-bank text-purple-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Add Transaction Section -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Add Transaction</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <select id="transactionType" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="income">💰 Income</option>
+                            <option value="expense">💸 Expense</option>
+                        </select>
+                        <input type="number" id="transactionAmount" placeholder="Amount (₹)" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <select id="transactionCategory" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="salary">💼 Salary</option>
+                            <option value="food">🍔 Food</option>
+                            <option value="transport">🚗 Transport</option>
+                            <option value="utilities">💡 Utilities</option>
+                            <option value="entertainment">🎬 Entertainment</option>
+                            <option value="shopping">🛍️ Shopping</option>
+                            <option value="health">🏥 Health</option>
+                            <option value="education">📚 Education</option>
+                            <option value="other">📌 Other</option>
+                        </select>
+                        <input type="text" id="transactionDescription" placeholder="Description" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <button onclick="addTransaction()" class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Budget Management -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Budget Management</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-medium mb-3">Set Monthly Budget</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-24">🍔 Food:</span>
+                                    <input type="number" id="budget-food" placeholder="₹0" class="flex-1 px-3 py-2 border rounded">
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-24">🚗 Transport:</span>
+                                    <input type="number" id="budget-transport" placeholder="₹0" class="flex-1 px-3 py-2 border rounded">
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-24">💡 Utilities:</span>
+                                    <input type="number" id="budget-utilities" placeholder="₹0" class="flex-1 px-3 py-2 border rounded">
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-24">🎬 Entertainment:</span>
+                                    <input type="number" id="budget-entertainment" placeholder="₹0" class="flex-1 px-3 py-2 border rounded">
+                                </div>
+                            </div>
+                            <button onclick="saveBudgets()" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                                Save Budgets
+                            </button>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium mb-3">Budget Progress</h3>
+                            <div id="budgetProgress" class="space-y-3">
+                                <!-- Budget progress bars will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Savings Goals -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Savings Goals</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-medium mb-3">Add New Goal</h3>
+                            <div class="space-y-3">
+                                <input type="text" id="goalName" placeholder="Goal Name" class="w-full px-3 py-2 border rounded">
+                                <input type="number" id="goalTarget" placeholder="Target Amount (₹)" class="w-full px-3 py-2 border rounded">
+                                <input type="date" id="goalDeadline" class="w-full px-3 py-2 border rounded">
+                                <button onclick="addSavingsGoal()" class="w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                                    Add Goal
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium mb-3">Active Goals</h3>
+                            <div id="savingsGoals" class="space-y-3">
+                                <!-- Savings goals will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Financial Charts -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Financial Analytics</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Income vs Expenses</h3>
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Spending by Category</h3>
+                            <canvas id="spendingChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Monthly Trend</h3>
+                            <canvas id="monthlyTrendChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Budget vs Actual</h3>
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advanced Financial Analysis -->
+                <section class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Advanced Financial Analysis</h2>
+                    
+                    <!-- Financial Health Score -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-green-600 font-medium">Financial Health Score</p>
+                                    <p class="text-3xl font-bold text-green-700" id="financialHealthScore">0</p>
+                                    <p class="text-xs text-green-600" id="healthScoreLabel">Calculating...</p>
+                                </div>
+                                <div class="text-4xl">💯</div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-blue-600 font-medium">Avg Daily Spending</p>
+                                    <p class="text-2xl font-bold text-blue-700" id="avgDailySpending">₹0</p>
+                                    <p class="text-xs text-blue-600" id="spendingTrend">Stable</p>
+                                </div>
+                                <div class="text-4xl">📊</div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-4 rounded-lg border border-purple-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-purple-600 font-medium">Savings Potential</p>
+                                    <p class="text-2xl font-bold text-purple-700" id="savingsPotential">₹0</p>
+                                    <p class="text-xs text-purple-600" id="savingsPotentialLabel">Monthly</p>
+                                </div>
+                                <div class="text-4xl">💎</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analytics Charts -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Cash Flow Analysis</h3>
+                            <canvas id="cashFlowChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Expense Forecast</h3>
+                            <canvas id="expenseForecastChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Spending Patterns</h3>
+                            <canvas id="spendingPatternChart"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h3 class="text-lg font-medium mb-3">Financial Ratios</h3>
+                            <canvas id="financialRatiosChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Financial Insights -->
+                    <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-6 rounded-lg border border-indigo-200">
+                        <h3 class="text-lg font-medium text-indigo-800 mb-4">🧠 Financial Insights & Recommendations</h3>
+                        <div id="financialInsights" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Insights will be dynamically generated -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Transactions -->
+                <section class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Recent Transactions</h2>
+                        <button onclick="exportTransactions()" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                    <div id="transactionsList" class="space-y-2">
+                        <!-- Transactions will be listed here -->
+                    </div>
+                    <div id="noTransactions" class="text-center py-8 text-gray-500">
+                        <i class="fas fa-receipt text-4xl mb-3"></i>
+                        <p>No transactions yet. Start by adding your first transaction!</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script-enhanced.js"></script>
+    <script src="finance-tracker.js"></script>
+    <script src="mongodb-sync.js"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('✅ Service Worker registered:', registration);
+                        
+                        // Check for updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // Show update notification
+                                    showUpdateNotification();
+                                }
+                            });
+                        });
+                    })
+                    .catch((error) => {
+                        console.error('❌ Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // Show update notification
+        function showUpdateNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm';
+            notification.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-medium">App Update Available</p>
+                        <p class="text-sm">New version is ready to install</p>
+                    </div>
+                    <button onclick="updateApp()" class="ml-4 bg-white text-blue-600 px-3 py-1 rounded text-sm font-medium">
+                        Update
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 10 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 10000);
+        }
+
+        // Update the app
+        function updateApp() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.controller.postMessage({ type: 'SKIP_WAITING' });
+                window.location.reload();
+            }
+        }
+
+        // Add to Home Screen prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button after 3 seconds
+            setTimeout(() => {
+                showInstallPrompt();
+            }, 3000);
+        });
+
+        function showInstallPrompt() {
+            const installPrompt = document.createElement('div');
+            installPrompt.className = 'fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm';
+            installPrompt.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-medium">Install App</p>
+                        <p class="text-sm">Add to home screen for easy access</p>
+                    </div>
+                    <button onclick="installApp()" class="ml-4 bg-white text-green-600 px-3 py-1 rounded text-sm font-medium">
+                        Install
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(installPrompt);
+            
+            // Auto-remove after 15 seconds
+            setTimeout(() => {
+                if (installPrompt.parentNode) {
+                    installPrompt.remove();
+                }
+            }, 15000);
+        }
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    } else {
+                        console.log('User dismissed the install prompt');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+
+        // Mobile-specific enhancements
+        if ('ontouchstart' in window) {
+            document.body.classList.add('touch-device');
+            
+            // Add touch feedback to interactive elements
+            document.addEventListener('DOMContentLoaded', () => {
+                const interactiveElements = document.querySelectorAll('button, .view-btn, input, select, .habit-item');
+                interactiveElements.forEach(element => {
+                    element.classList.add('touch-feedback');
+                });
+            });
+        }
+
+        // Handle online/offline status
+        window.addEventListener('online', () => {
+            showStatusNotification('🟢 Back online', 'success');
+            // Trigger sync when back online
+            if (typeof mongoDBSync !== 'undefined') {
+                mongoDBSync.processOfflineQueue();
+            }
+        });
+
+        window.addEventListener('offline', () => {
+            showStatusNotification('🔴 Offline - Data will sync when online', 'warning');
+        });
+
+        function showStatusNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 left-4 px-6 py-3 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-600 text-white' :
+                type === 'warning' ? 'bg-yellow-600 text-white' :
+                'bg-blue-600 text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Prevent pull-to-refresh on mobile
+        let startY = 0;
+        document.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].pageY;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            const currentY = e.touches[0].pageY;
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            
+            // Prevent pull-to-refresh when at top of page
+            if (scrollTop === 0 && currentY > startY + 50) {
+                e.preventDefault();
+            }
+        });
+
+        // Handle viewport height changes on mobile (keyboard open/close)
+        function handleViewportChange() {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+
+        window.addEventListener('resize', handleViewportChange);
+        window.addEventListener('orientationchange', handleViewportChange);
+        handleViewportChange();
+
+        // Add haptic feedback on supported devices
+        function vibrate(pattern) {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(pattern);
+            }
+        }
+
+        // Add vibrate to button clicks
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button, .view-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    vibrate(10); // Light vibration
+                });
+            });
+        });
+    </script>
+</body>
+</html>

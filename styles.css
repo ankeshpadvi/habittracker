@@ -1,0 +1,126 @@
+/* Custom animations and styles */
+.habit-item {
+    transition: all 0.3s ease;
+}
+
+.habit-item:hover {
+    transform: translateY(-2px);
+}
+
+.checkbox-custom {
+    transition: all 0.2s ease;
+}
+
+.checkbox-custom:checked {
+    animation: checkPulse 0.3s ease;
+}
+
+@keyframes checkPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.streak-badge {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.delete-btn {
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+}
+
+.category-icon {
+    font-size: 1.2em;
+}
+
+.progress-ring {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+/* Calendar styles */
+.calendar-day {
+    transition: all 0.2s ease;
+}
+
+.calendar-day:hover {
+    transform: scale(1.05);
+}
+
+.calendar-completed {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.calendar-partial {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.calendar-empty {
+    background: #f3f4f6;
+}
+
+.view-btn {
+    transition: all 0.2s ease;
+}
+
+.view-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Chart container styles */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Weekly calendar grid */
+.weekly-habit-row {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.weekly-habit-row:hover {
+    background-color: #f9fafb;
+}
+
+/* Monthly calendar improvements */
+.monthly-day-cell {
+    min-height: 80px;
+    transition: all 0.2s ease;
+}
+
+.monthly-day-cell:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .grid-cols-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .weekly-calendar {
+        font-size: 0.8rem;
+    }
+    
+    .monthly-day-cell {
+        min-height: 60px;
+    }
+}
