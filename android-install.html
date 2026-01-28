@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnkeshX Life Tracker - Android Install</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #9333ea;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #9333ea;
+        }
+        .step h3 {
+            color: #9333ea;
+            margin-bottom: 10px;
+        }
+        .install-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .primary-btn {
+            background: linear-gradient(45deg, #9333ea, #764ba2);
+            color: white;
+            font-size: 20px;
+            padding: 25px;
+        }
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(147, 51, 234, 0.4);
+        }
+        .secondary-btn {
+            background: #28a745;
+            color: white;
+        }
+        .secondary-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .warning-btn {
+            background: #ffc107;
+            color: #333;
+        }
+        .warning-btn:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+        .info-btn {
+            background: #17a2b8;
+            color: white;
+        }
+        .info-btn:hover {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 2px solid #bee5eb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+        .icon {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+        }
+        .success-box {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .video-container {
+            background: #000;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 20px 0;
+        }
+        .video-placeholder {
+            background: #333;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .checklist {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .checklist ul {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #c3e6cb;
+        }
+        .checklist li:before {
+            content: "✅ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 AnkeshX Life Tracker</h1>
+        <h2 style="text-align: center; color: #666; margin-bottom: 30px;">Android Install Guide</h2>
+        
+        <div class="highlight">
+            <h3><span class="icon">⚠️</span>Important Notice</h3>
+            <p><strong>Text file download और app install अलग हैं!</strong></p>
+            <p>Text file download हो रही है क्योंकि यह data export है, app install नहीं।</p>
+            <p>App install के लिए नीचे दिए गए steps follow करें।</p>
+        </div>
+
+        <button class="install-btn primary-btn" onclick="startInstall()">
+            <span class="icon">🚀</span>
+            Start Android Install Process
+        </button>
+
+        <div id="installSteps" style="display: none;">
+            <div class="step">
+                <h3><span class="icon">📱</span>Step 1: Chrome Browser खोलें</h3>
+                <p>अपने Android phone में Chrome browser खोलें।</p>
+                <ul>
+                    <li>Chrome icon ढूंढें (आमतौर पर home screen पर होता है)</li>
+                    <li>Chrome browser open करें</li>
+                    <li>Address bar में टाइपें: <code>localhost:8080</code></li>
+                </ul>
+                <button class="install-btn secondary-btn" onclick="checkChrome()">
+                    <span class="icon">✅</span>
+                    Chrome Check Complete
+                </button>
+            </div>
+
+            <div class="step">
+                <h3><span class="icon">🌐</span>Step 2: App Page Load करें</h3>
+                <p>App का page पूरी load होने तक wait करें।</p>
+                <ul>
+                    <li>Page load होने तक wait करें (2-3 seconds)</li>
+                    <li>"AnkeshX Life Tracker" title दिखना चाहिए</li>
+                    <li>Page का content दिखना चाहिए</li>
+                </ul>
+                <button class="install-btn secondary-btn" onclick="checkPageLoad()">
+                    <span class="icon">✅</span>
+                    Page Loaded Successfully
+                </button>
+            </div>
+
+            <div class="step">
+                <h3><span class="icon">⬇️</span>Step 3: Install Icon ढूंढें</h3>
+                <p>Address bar में install icon ढूंढें।</p>
+                <ul>
+                    <li>Address bar के right side में ⬇️ icon देखें</li>
+                    <li>Icon "Install App" या "Add to Home screen" लिखा होगा</li>
+                    <li>अगर icon नहीं दिखे तो menu (3 dots) पर click करें</li>
+                    <li>"Add to Home screen" option select करें</li>
+                </ul>
+                <button class="install-btn warning-btn" onclick="showInstallIcon()">
+                    <span class="icon">👁️</span>
+                    Install Icon Guide
+                </button>
+            </div>
+
+            <div class="step">
+                <h3><span class="icon">📥</span>Step 4: Install पर Click करें</h3>
+                <p>Install button पर click करें।</p>
+                <ul>
+                    <li>⬇️ icon पर tap करें</li>
+                    <li>"Install App" button पर tap करें</li>
+                    <li>Confirmation popup में "Install" पर tap करें</li>
+                    <li>Installation process start होगा</li>
+                </ul>
+                <button class="install-btn secondary-btn" onclick="confirmInstall()">
+                    <span class="icon">✅</span>
+                    Installation Confirmed
+                </button>
+            </div>
+
+            <div class="step">
+                <h3><span class="icon">🏠</span>Step 5: Home Screen पर App ढूंढें</h3>
+                <p>App install होने के बाद home screen पर ढूंढें।</p>
+                <ul>
+                    <li>Home screen पर "AnkeshX" icon दिखेगा</li>
+                    <li>Icon पर tap करें app को open करने के लिए</li>
+                    <li>App full screen mode में open होगा</li>
+                    <li>Browser address bar नहीं दिखेगा</li>
+                </ul>
+                <button class="install-btn secondary-btn" onclick="checkHomeScreen()">
+                    <span class="icon">✅</span>
+                    App Found on Home Screen
+                </button>
+            </div>
+
+            <div class="success-box">
+                <h3><span class="icon">🎉</span>Installation Complete!</h3>
+                <p>आपका AnkeshX Life Tracker Android phone पर successfully install हो गया है!</p>
+                <p>अब आप बिना browser के app use कर सकते हैं।</p>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h3><span class="icon">✅</span>Installation Checklist:</h3>
+            <ul>
+                <li>Chrome browser installed है</li>
+                <li>App page properly load हो रही है</li>
+                <li>Install icon visible है</li>
+                <li>Install process successfully complete हुआ</li>
+                <li>App icon home screen पर दिख रहा है</li>
+                <li>App full screen mode में open हो रहा है</li>
+            </ul>
+        </div>
+
+        <div id="status"></div>
+
+        <!-- Troubleshooting Section -->
+        <div class="step">
+            <h3><span class="icon">🔧</span>Troubleshooting</h3>
+            <p>अगर install नहीं हो रहा तो ये solutions try करें:</p>
+            <ul>
+                <li><strong>Page Refresh:</strong> Page को refresh करें (F5)</li>
+                <li><strong>Clear Cache:</strong> Chrome cache clear करें</li>
+                <li><strong>Update Chrome:</strong> Chrome browser update करें</li>
+                <li><strong>Restart Phone:</strong> Phone restart करें</li>
+                <li><strong>Check Internet:</strong> Internet connection check करें</li>
+            </ul>
+            <button class="install-btn info-btn" onclick="showTroubleshoot()">
+                <span class="icon">🔧</span>
+                Show Troubleshooting Steps
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.innerHTML = message;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function startInstall() {
+            document.getElementById('installSteps').style.display = 'block';
+            showStatus('🚀 Installation process started! Follow the steps below.', 'info');
+            window.scrollTo({
+                top: document.getElementById('installSteps').offsetTop - 50,
+                behavior: 'smooth'
+            });
+        }
+
+        function checkChrome() {
+            showStatus('✅ Chrome browser check complete!', 'success');
+        }
+
+        function checkPageLoad() {
+            showStatus('✅ Page loaded successfully!', 'success');
+        }
+
+        function showInstallIcon() {
+            showStatus('👁️ Look for ⬇️ icon in address bar or use menu (3 dots)', 'info');
+        }
+
+        function confirmInstall() {
+            showStatus('📥 Installation confirmed! Wait for completion...', 'info');
+        }
+
+        function checkHomeScreen() {
+            showStatus('🏠 App should now be on your home screen!', 'success');
+        }
+
+        function showTroubleshoot() {
+            showStatus('🔧 Try refreshing page, clearing cache, or updating Chrome', 'warning');
+        }
+
+        // Auto-detect if user is on Android
+        if (/Android/i.test(navigator.userAgent)) {
+            showStatus('📱 Android device detected! Follow the install steps.', 'info');
+        }
+
+        // Check if PWA install prompt is available
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showStatus('📱 Install prompt available! Click the install icon.', 'success');
+        });
+
+        // Handle install button click if available
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showStatus('🎉 Installation successful!', 'success');
+                    } else {
+                        showStatus('❌ Installation cancelled', 'error');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                showStatus('📱 Follow the manual install steps above', 'info');
+            }
+        }
+
+        // Add install button if PWA is available
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (deferredPrompt) {
+                    const installBtn = document.createElement('button');
+                    installBtn.className = 'install-btn primary-btn';
+                    installBtn.innerHTML = '<span class="icon">📱</span> Quick Install (PWA Available)';
+                    installBtn.onclick = installApp;
+                    document.querySelector('.container').insertBefore(installBtn, document.getElementById('installSteps'));
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

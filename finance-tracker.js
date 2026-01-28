@@ -1037,18 +1037,29 @@ class FinanceTracker {
     }
 
     exportTransactions() {
+        const transactions = this.transactions.slice(0, 50); // Export last 50 transactions
         const csvContent = [
-            ['Date', 'Type', 'Category', 'Description', 'Amount'],
-            ...this.transactions.map(t => [
-                new Date(t.date).toLocaleDateString(),
-                t.type,
-                t.category,
-                t.description,
-                t.amount.toString()
-            ])
-        ].map(row => row.join(',')).join('\n');
-
-        const blob = new Blob([csvContent], { type: 'text/csv' });
+            ['Date', 'Type', 'Category', 'Description', 'Amount', 'Currency', 'Location', 'Tags']
+        ];
+        
+        transactions.forEach(transaction => {
+            const tags = transaction.tags || [];
+            const location = transaction.location || '';
+            csvContent.push([
+                new Date(transaction.date).toLocaleDateString('en-IN'),
+                transaction.type,
+                transaction.category,
+                transaction.description,
+                transaction.amount.toLocaleString('en-IN'),
+                transaction.currency || 'INR',
+                location,
+                tags.join(';')
+            ]);
+        });
+        
+        const csvContentString = csvContent.map(row => row.join(',')).join('\n');
+        
+        const blob = new Blob([csvContentString], { type: 'text/csv' });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -1057,6 +1068,87 @@ class FinanceTracker {
         window.URL.revokeObjectURL(url);
 
         this.showNotification('Transactions exported successfully!', 'success');
+    }
+
+    downloadJSON() {
+        const data = {
+            transactions: this.transactions,
+            budgets: this.budgets,
+            savingsGoals: this.savingsGoals,
+            lastUpdated: new Date().toISOString(),
+            database: 'Railway PostgreSQL'
+        };
+        
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `habit-tracker-data_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+
+        this.showNotification('Data exported as JSON successfully!', 'success');
+    }
+
+    downloadPDF() {
+        // Generate PDF content
+        let pdfContent = 'Habit & Finance Tracker - Transaction Report\n\n';
+        pdfContent += `Generated: ${new Date().toLocaleString('en-IN')}\n\n`;
+        pdfContent += '=====================================\n\n';
+        
+        pdfContent += 'TRANSACTIONS\n';
+        pdfContent += '====================================\n\n';
+        
+        this.transactions.forEach((transaction, index) => {
+            pdfContent += `\n${index + 1}. ${transaction.description}\n`;
+            pdfContent += `   Date: ${new Date(transaction.date).toLocaleDateString('en-IN')}\n`;
+            pdfContent += `   Type: ${transaction.type}\n`;
+            pdfContent += `   Amount: ₹${transaction.amount.toLocaleString('en-IN')}\n`;
+            pdfContent += `   Category: ${transaction.category}\n`;
+            if (transaction.location) {
+                pdfContent += `   Location: ${transaction.location}\n`;
+            }
+            pdfContent += `Tags: ${(transaction.tags || []).join(', ')}\n`;
+            pdfContent += '---\n';
+        });
+        
+        pdfContent += '\nSUMMARY\n';
+        pdfContent += '====================================\n';
+        pdfContent += `Total Transactions: ${this.transactions.length}\n`;
+        pdfContent += `Total Amount: ₹${this.transactions.reduce((sum, t) => sum + t.amount, 0).toLocaleString('en-IN')}\n`;
+        
+        if (this.budgets && Object.keys(this.budgets).length > 0) {
+            pdfContent += '\nBUDGETS\n';
+            pdfContent += '====================================\n';
+            Object.entries(this.budgets).forEach(([category, amount]) => {
+                pdfContent += `${category}: ₹${amount.toLocaleString('en-IN')}\n`;
+            });
+        }
+        }
+        
+        if (this.savingsGoals && this.savingsGoals.length > 0) {
+            pdfContent += '\nSAVINGS GOALS\n';
+            pdfContent += '====================================\n';
+            this.savingsGoals.forEach((goal, index) => {
+                pdfContent += `${index + 1}. ${goal.name}\n`;
+                pdfContent += `Target: ₹${goal.target.toLocaleString('en-IN')}\n`;
+                pdfContent += `Current: ₹${goal.current.toLocaleString('en-IN')}\n`;
+                pdfContent += `Deadline: ${goal.deadline}\n`;
+                pdfContent += `Priority: ${goal.priority}\n`;
+                pdfContent += `Status: ${goal.isCompleted ? 'Completed' : 'Active'}\n`;
+                pdfContent += '---\n';
+            });
+        }
+        
+        const blob = new Blob([pdfContent], { type: 'text/plain' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `transactions_report_${new Date().toISOString().slice(0, 10)}.pdf`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+
+        this.showNotification('PDF report generated successfully!', 'success');
     }
 
     showNotification(message, type) {
@@ -1070,16 +1162,12 @@ class FinanceTracker {
         
         document.body.appendChild(notification);
         
-        // Animate in
+        // Auto-remove after 3 seconds
         setTimeout(() => {
-            notification.style.transition = 'opacity 0.3s';
-            notification.style.opacity = '0';
-        }, 2000);
-        
-        // Remove
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 2500);
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 3000);
     }
 }
 

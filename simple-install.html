@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AnkeshX Life Tracker - Install</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #9333ea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .install-card {
+            background: white;
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #9333ea;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        .install-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .main-btn {
+            background: linear-gradient(45deg, #9333ea, #764ba2);
+            color: white;
+            font-size: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .main-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(147, 51, 234, 0.5);
+        }
+        .step-btn {
+            background: #28a745;
+            color: white;
+        }
+        .step-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .info-btn {
+            background: #17a2b8;
+            color: white;
+        }
+        .info-btn:hover {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+        .warning-btn {
+            background: #ffc107;
+            color: #333;
+        }
+        .warning-btn:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #bee5eb;
+        }
+        .step {
+            background: #f8f9fa;
+            color: #333;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .step h3 {
+            color: #9333ea;
+            margin-bottom: 10px;
+        }
+        .icon {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+        .qr-code {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #9333ea;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="install-card">
+        <h1>📱 AnkeshX Life Tracker</h1>
+        
+        <button class="install-btn main-btn" onclick="tryInstall()">
+            🚀 Install App Now
+        </button>
+        
+        <div id="steps" style="display: none;">
+            <div class="step">
+                <h3>📱 Step 1: Chrome खोलें</h3>
+                <p>Android phone में Chrome browser खोलें और यह URL टाइपें:</p>
+                <p style="background: #f0f0f0; padding: 10px; border-radius: 5px; font-family: monospace;">localhost:8080</p>
+            </div>
+            
+            <div class="step">
+                <h3>⬇️ Step 2: Install Icon ढूंढें</h3>
+                <p>Address bar में ⬇️ icon दिखेगा। उस पर click करें।</p>
+                <p>अगर icon नहीं दिखे तो menu (3 dots) पर click करें और "Add to Home Screen" select करें।</p>
+            </div>
+            
+            <div class="step">
+                <h3>📥 Step 3: Install करें</h3>
+                <p>"Install App" button पर click करें।</p>
+                <p>Confirmation में "Install" पर click करें।</p>
+            </div>
+            
+            <div class="step">
+                <h3>🏠 Step 4: App खोलें</h3>
+                <p>Home screen पर "AnkeshX" icon दिखेगा।</p>
+                <p>Icon पर tap करें app को open करने के लिए।</p>
+            </div>
+        </div>
+        
+        <button class="install-btn step-btn" onclick="showSteps()" style="display: none;">
+            📋 Show Steps
+        </button>
+        
+        <button class="install-btn info-btn" onclick="showTroubleshoot()">
+            🔧 Troubleshoot
+        </button>
+        
+        <button class="install-btn warning-btn" onclick="showManual()">
+            📖 Manual Guide
+        </button>
+        
+        <div id="status"></div>
+    </div>
+
+    <script>
+        let deferredPrompt;
+
+        // Listen for install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log('Install prompt available');
+        });
+
+        function tryInstall() {
+            if (deferredPrompt) {
+                // Show install prompt
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showStatus('🎉 Installation successful! Check your home screen.', 'success');
+                    } else {
+                        showSteps();
+                        showStatus('📋 Follow the manual steps below.', 'info');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                // Show manual steps
+                showSteps();
+                showStatus('📋 Follow the manual steps below.', 'info');
+            }
+        }
+
+        function showSteps() {
+            document.getElementById('steps').style.display = 'block';
+            document.querySelector('.step-btn').style.display = 'none';
+            showStatus('📋 Follow the steps to install the app.', 'info');
+        }
+
+        function showTroubleshoot() {
+            const troubleshooting = `
+                <div class="info">
+                    <h3>🔧 Troubleshooting:</h3>
+                    <ul style="text-align: left;">
+                        <li>✅ Chrome browser use करें</li>
+                        <li>✅ Page refresh करें (F5)</li>
+                        <li>✅ Internet connection check करें</li>
+                        <li>✅ Chrome cache clear करें</li>
+                        <li>✅ Phone restart करें</li>
+                        <li>✅ Chrome update करें</li>
+                    </ul>
+                </div>
+            `;
+            document.getElementById('status').innerHTML = troubleshooting;
+        }
+
+        function showManual() {
+            const manual = `
+                <div class="info">
+                    <h3>📖 Manual Install Guide:</h3>
+                    <ol style="text-align: left;">
+                        <li><strong>Chrome खोलें</strong></li>
+                        <li><strong>Address bar में टाइपें:</strong> localhost:8080</li>
+                        <li><strong>Wait करें</strong> page load होने तक</li>
+                        <li><strong>⬇️ icon ढूंढें</strong> address bar में</li>
+                        <li><strong>Icon पर click करें</strong></li>
+                        <li><strong>"Install App" पर click करें</strong></li>
+                        <li><strong>"Install" पर click करें</strong></li>
+                        <li><strong>Home screen पर app icon ढूंढें</strong></li>
+                        <li><strong>Icon पर tap करें</strong> app open करने के लिए</li>
+                    </ol>
+                    <p><strong>💡 Tip:</strong> अगर ⬇️ icon नहीं दिखे तो menu (3 dots) → "Add to Home Screen"</p>
+                </div>
+            `;
+            document.getElementById('status').innerHTML = manual;
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = type;
+            statusDiv.innerHTML = message;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                if (statusDiv.innerHTML === message) {
+                    statusDiv.style.display = 'none';
+                }
+            }, 8000);
+        }
+
+        // Auto-detect device
+        window.addEventListener('load', () => {
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isMobile = /Mobile/i.test(navigator.userAgent);
+            
+            if (isAndroid) {
+                showStatus('📱 Android device detected! Ready to install.', 'info');
+            } else if (isMobile) {
+                showStatus('📱 Mobile device detected! Ready to install.', 'info');
+            } else {
+                showStatus('🖥️ Desktop detected! Install option available.', 'info');
+            }
+        });
+
+        // Check if PWA is installable
+        setTimeout(() => {
+            if (!deferredPrompt) {
+                showStatus('📋 Manual install required. Click "Install App Now" for steps.', 'info');
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

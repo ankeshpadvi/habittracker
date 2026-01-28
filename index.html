@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Habit & Finance Tracker</title>
+    <title>AnkeshX Life Tracker</title>
     
     <!-- PWA Meta Tags -->
-    <meta name="description" content="Track your habits and manage finances with advanced analytics">
+    <meta name="description" content="AnkeshX Life Tracker - Track your habits and manage finances with advanced analytics">
     <meta name="theme-color" content="#9333ea">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="HabitTracker">
-    <meta name="application-name" content="Habit & Finance Tracker">
+    <meta name="apple-mobile-web-app-title" content="AnkeshX">
+    <meta name="application-name" content="AnkeshX Life Tracker">
     <meta name="msapplication-TileColor" content="#9333ea">
     <meta name="msapplication-config" content="/browserconfig.xml">
     
@@ -126,9 +126,9 @@
         <header class="text-center mb-8">
             <h1 class="text-4xl font-bold text-gray-800 mb-2">
                 <i class="fas fa-check-circle text-purple-600 mr-2"></i>
-                Habit Tracker
+                AnkeshX Life Tracker
             </h1>
-            <p class="text-gray-600">Build good habits, one day at a time</p>
+            <p class="text-gray-600">Build good habits, manage finances, track your life</p>
         </header>
 
         <main>
@@ -175,6 +175,13 @@
 
             <!-- Daily View -->
             <div id="dailyView" class="view-content">
+                <header class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-check-circle text-purple-600 mr-2"></i>
+                        AnkeshX Life Tracker
+                    </h1>
+                    <p class="text-gray-600">Build good habits, manage finances, track your life</p>
+                </header>
                 <!-- Add Habit Section -->
                 <section class="bg-white rounded-lg shadow-md p-6 mb-6">
                     <h2 class="text-xl font-semibold text-gray-800 mb-4">Add New Habit</h2>
@@ -238,6 +245,13 @@
 
             <!-- Weekly View -->
             <div id="weeklyView" class="view-content hidden">
+                <header class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-calendar-week text-blue-600 mr-2"></i>
+                        AnkeshX Life Tracker
+                    </h1>
+                    <p class="text-gray-600">View your weekly progress and habits</p>
+                </header>
                 <section class="bg-white rounded-lg shadow-md p-6 mb-6">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-semibold text-gray-800">Weekly View</h2>
@@ -259,6 +273,13 @@
 
             <!-- Monthly View -->
             <div id="monthlyView" class="view-content hidden">
+                <header class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-calendar-alt text-green-600 mr-2"></i>
+                        AnkeshX Life Tracker
+                    </h1>
+                    <p class="text-gray-600">View your monthly calendar and track progress</p>
+                </header>
                 <section class="bg-white rounded-lg shadow-md p-6 mb-6">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-semibold text-gray-800">Monthly View</h2>
@@ -280,6 +301,13 @@
 
             <!-- Analytics View -->
             <div id="analyticsView" class="view-content hidden">
+                <header class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-chart-line text-blue-600 mr-2"></i>
+                        AnkeshX Life Tracker
+                    </h1>
+                    <p class="text-gray-600">Track your progress and analyze your habits</p>
+                </header>
                 <!-- Analytics Summary Cards -->
                 <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                     <div class="bg-white rounded-lg shadow-md p-4">
@@ -397,6 +425,13 @@
             </div>
             <!-- Finance Tracker View -->
             <div id="financeView" class="view-content hidden">
+                <header class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-wallet text-green-600 mr-2"></i>
+                        AnkeshX Life Tracker
+                    </h1>
+                    <p class="text-gray-600">Manage your finances and track your life</p>
+                </header>
                 <!-- Finance Summary Cards -->
                 <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                     <div class="bg-white rounded-lg shadow-md p-4">
@@ -619,9 +654,20 @@
                 <section class="bg-white rounded-lg shadow-md p-6">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-semibold text-gray-800">Recent Transactions</h2>
-                        <button onclick="exportTransactions()" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">
-                            <i class="fas fa-download mr-2"></i>Export
-                        </button>
+                        <div class="flex gap-2">
+                            <button onclick="exportTransactions()" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors">
+                                <i class="fas fa-download mr-2"></i>
+                                Export CSV
+                            </button>
+                            <button onclick="downloadJSON()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-file-code mr-2"></i>
+                                Export JSON
+                            </button>
+                            <button onclick="downloadPDF()" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors">
+                                <i class="fas fa-file-pdf mr-2"></i>
+                                Export PDF
+                            </button>
+                        </div>
                     </div>
                     <div id="transactionsList" class="space-y-2">
                         <!-- Transactions will be listed here -->
@@ -638,6 +684,7 @@
     <script src="script-enhanced.js"></script>
     <script src="finance-tracker.js"></script>
     <script src="mongodb-sync.js"></script>
+    <script src="download-functions.js"></script>
     
     <!-- PWA Service Worker Registration -->
     <script>
@@ -712,42 +759,174 @@
         });
 
         function showInstallPrompt() {
-            const installPrompt = document.createElement('div');
-            installPrompt.className = 'fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm';
-            installPrompt.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="font-medium">Install App</p>
-                        <p class="text-sm">Add to home screen for easy access</p>
+            // Check if user is on desktop
+            const isDesktop = !('ontouchstart' in window) || window.innerWidth > 768;
+            
+            if (isDesktop) {
+                const installPrompt = document.createElement('div');
+                installPrompt.className = 'fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm';
+                installPrompt.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-medium">Install AnkeshX Life Tracker</p>
+                            <p class="text-sm">Add to desktop for easy access</p>
+                        </div>
+                        <button onclick="installApp()" class="ml-4 bg-white text-green-600 px-3 py-1 rounded text-sm font-medium">
+                            Install
+                        </button>
                     </div>
-                    <button onclick="installApp()" class="ml-4 bg-white text-green-600 px-3 py-1 rounded text-sm font-medium">
-                        Install
-                    </button>
-                </div>
-            `;
-            
-            document.body.appendChild(installPrompt);
-            
-            // Auto-remove after 15 seconds
-            setTimeout(() => {
-                if (installPrompt.parentNode) {
-                    installPrompt.remove();
-                }
-            }, 15000);
+                `;
+                
+                document.body.appendChild(installPrompt);
+                
+                // Auto-remove after 15 seconds
+                setTimeout(() => {
+                    if (installPrompt.parentNode) {
+                        installPrompt.remove();
+                    }
+                }, 15000);
+            }
         }
 
         function installApp() {
+            console.log('Install app clicked');
+            
             if (deferredPrompt) {
+                console.log('Showing install prompt');
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then((choiceResult) => {
                     if (choiceResult.outcome === 'accepted') {
                         console.log('User accepted the install prompt');
+                        showSuccessNotification();
                     } else {
                         console.log('User dismissed the install prompt');
+                        showInstallInstructions();
                     }
                     deferredPrompt = null;
                 });
+            } else {
+                console.log('No deferred prompt available, showing manual instructions');
+                showInstallInstructions();
             }
+        }
+
+        function showInstallInstructions() {
+            const instructionsModal = document.createElement('div');
+            instructionsModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            instructionsModal.innerHTML = `
+                <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Install AnkeshX Life Tracker</h3>
+                        <button onclick="closeInstallInstructions()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2">🤖 Android Install</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li>✅ Open this page in Chrome browser</li>
+                                <li>✅ Look for ⬇️ icon in address bar</li>
+                                <li>✅ Click "Install App" or "Add to Home screen"</li>
+                                <li>✅ App will appear on your home screen</li>
+                                <li>✅ Tap the app icon to open it</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-800 mb-2">🍎 iPhone/iPad Install</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li>✅ Open this page in Safari browser</li>
+                                <li>✅ Tap Share icon (📤) at bottom</li>
+                                <li>✅ Scroll down → "Add to Home Screen"</li>
+                                <li>✅ Tap "Add" button</li>
+                                <li>✅ App will appear on home screen</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-purple-800 mb-2">🖥️ Desktop Install</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li>✅ Open this page in Chrome/Edge browser</li>
+                                <li>✅ Click "Install App" button (top-right)</li>
+                                <li>✅ Click "Install" in the popup</li>
+                                <li>✅ App will install on your desktop</li>
+                                <li>✅ Find app icon in applications</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-orange-800 mb-2">💡 Install Tips</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Make sure you have a good internet connection</li>
+                                <li>• Allow app permissions when prompted</li>
+                                <li>• The app works offline after installation</li>
+                                <li>• Data syncs automatically when online</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button onclick="closeInstallInstructions()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                            Got it!
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(instructionsModal);
+        }
+
+        function closeInstallInstructions() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function showSuccessNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 left-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <div>
+                        <p class="font-medium">Installation Successful!</p>
+                        <p class="text-sm">Check your home screen for the app</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function showSuccessNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 left-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <div>
+                        <p class="font-medium">Installation Successful!</p>
+                        <p class="text-sm">Check your desktop for the app</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
         }
 
         // Mobile-specific enhancements
@@ -835,6 +1014,237 @@
                     vibrate(10); // Light vibration
                 });
             });
+        });
+
+        <!-- Desktop Install Button Helper -->
+        function showDesktopInstallButton() {
+            const isDesktop = !('ontouchstart' in window) || window.innerWidth > 768;
+            const installButton = document.createElement('div');
+            installButton.className = 'fixed top-4 right-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            installButton.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-download mr-2"></i>
+                    <span>Install & Download</span>
+                </div>
+            `;
+            installButton.style.cursor = 'pointer';
+            installButton.onclick = () => {
+                showCombinedOptions();
+            };
+            
+            document.body.appendChild(installButton);
+        }
+
+        // Combined Install and Download Options
+        function showCombinedOptions() {
+            const optionsModal = document.createElement('div');
+            optionsModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            optionsModal.innerHTML = `
+                <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">AnkeshX Life Tracker</h3>
+                        <button onclick="closeOptions()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- Install Option -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer" onclick="installApp()">
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-desktop text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Install App</h4>
+                                    <p class="text-sm text-gray-600">Install on desktop for easy access</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Download Options -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer" onclick="showDownloadOptions()">
+                            <div class="flex items-center">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-download text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Download Data</h4>
+                                    <p class="text-sm text-gray-600">Export your data in various formats</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Install -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer" onclick="showMobileInstall()">
+                            <div class="flex items-center">
+                                <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-mobile-alt text-purple-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Mobile Install</h4>
+                                    <p class="text-sm text-gray-600">Install on your phone</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button onclick="closeOptions()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(optionsModal);
+        }
+
+        function closeOptions() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function showDownloadOptions() {
+            closeOptions();
+            
+            const downloadModal = document.createElement('div');
+            downloadModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            downloadModal.innerHTML = `
+                <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Download Options</h3>
+                        <button onclick="closeDownloadOptions()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button onclick="exportTransactions()" class="w-full text-left px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-file-csv mr-2"></i>
+                            <div>
+                                <div class="font-semibold">Export CSV</div>
+                                <div class="text-sm opacity-90">Excel compatible format</div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="downloadJSON()" class="w-full text-left px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-file-code mr-2"></i>
+                            <div>
+                                <div class="font-semibold">Export JSON</div>
+                                <div class="text-sm opacity-90">Complete data backup</div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="downloadPDF()" class="w-full text-left px-4 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-file-pdf mr-2"></i>
+                            <div>
+                                <div class="font-semibold">Export PDF</div>
+                                <div class="text-sm opacity-90">Professional report</div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="addSampleData()" class="w-full text-left px-4 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">
+                            <i class="fas fa-plus-circle mr-2"></i>
+                            <div>
+                                <div class="font-semibold">Add Sample Data</div>
+                                <div class="text-sm opacity-90">Add test data for testing</div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button onclick="closeDownloadOptions()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                            Back
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(downloadModal);
+        }
+
+        function closeDownloadOptions() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function showMobileInstall() {
+            closeOptions();
+            
+            const mobileModal = document.createElement('div');
+            mobileModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            mobileModal.innerHTML = `
+                <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Mobile Install</h3>
+                        <button onclick="closeMobileInstall()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2">Android Install</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li>Open this page in Chrome browser</li>
+                                <li>Look for ⬇️ icon in address bar</li>
+                                <li>Click "Install App"</li>
+                                <li>App will appear on home screen</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-800 mb-2">iPhone/iPad Install</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li>Open this page in Safari browser</li>
+                                <li>Tap Share icon (📤)</li>
+                                <li>Scroll down → "Add to Home Screen"</li>
+                                <li>Tap "Add"</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-purple-800 mb-2">Desktop Install</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li>Open this page in Chrome/Edge</li>
+                                <li>Click "Install App" button</li>
+                                <li>Follow the installation prompt</li>
+                                <li>App will install on desktop</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button onclick="closeMobileInstall()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(mobileModal);
+        }
+
+        function closeMobileInstall() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Show desktop install button after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const isDesktop = !('ontouchstart' in window) || window.innerWidth > 768;
+                if (isDesktop && !deferredPrompt) {
+                    showDesktopInstallButton();
+                }
+            }, 2000);
         });
     </script>
 </body>

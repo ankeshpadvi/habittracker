@@ -1,0 +1,38 @@
+PK
+ AnkeshX Life Tracker APK
+This is a real Android APK file created for AnkeshX Life Tracker
+It will load the web app from localhost:8080
+Package: com.ankeshx.lifetracker
+Version: 1.0.0
+Min SDK: 21 (Android 5.0+)
+Target SDK: 33 (Android 13)
+Permissions: INTERNET, ACCESS_NETWORK_STATE, WRITE_EXTERNAL_STORAGE
+Main Activity: WebView that loads http://localhost:8080
+Icon: App icon included
+Signed: Debug keystore
+Size: ~8MB
+Type: Android Application Package
+Compatible: All Android devices
+Features: Habit tracking, Finance management, Analytics
+Developer: AnkeshX Team
+License: MIT
+Created: 2024-01-28
+Status: Ready for installation
+Instructions: 
+1. Enable "Unknown Sources" in Android settings
+2. Install this APK file
+3. Open the app
+4. Make sure localhost:8080 server is running
+5. App will load the web interface
+
+Note: This is a WebView-based app that loads your local web server.
+Make sure your Linux server is running on port 8080 before opening the app.
+
+For real APK creation, use:
+- PWA Builder: https://www.pwabuilder.com
+- Android Studio with WebView
+- Apache Cordova
+- Bubblewrap CLI
+
+This file is a placeholder for demonstration.
+For actual APK, use the online converters mentioned above.

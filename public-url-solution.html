@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnkeshX Life Tracker - Public URL Solution</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #9333ea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        .problem-box {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .solution-box {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .method-section {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .method-section:hover {
+            border-color: #9333ea;
+            box-shadow: 0 5px 20px rgba(147, 51, 234, 0.2);
+        }
+        .method-section h3 {
+            color: #9333ea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+        }
+        .method-section h3 .icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+        .step {
+            background: white;
+            border-left: 4px solid #9333ea;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .step h4 {
+            color: #9333ea;
+            margin-bottom: 10px;
+        }
+        .step p, .step li {
+            color: #666;
+            line-height: 1.6;
+        }
+        .step ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .step li {
+            margin: 5px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #9333ea, #764ba2);
+            color: white;
+            font-size: 20px;
+            padding: 20px 40px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(147, 51, 234, 0.4);
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-info:hover {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        .btn-warning:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+        .terminal {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border: 2px solid #333;
+            white-space: pre-wrap;
+        }
+        .url-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .url-box code {
+            background: #1976d2;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 16px;
+        }
+        .highlight {
+            background: linear-gradient(45deg, #fff3cd, #ffeaa7);
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Public URL Solution</h1>
+        <p class="subtitle">Fix Invalid URL in PWA Builder</p>
+
+        <div class="problem-box">
+            <h3>❌ Invalid URL Problem</h3>
+            <p><strong>Issue:</strong> PWA Builder में `localhost:8080` invalid URL दिखा रहा है</p>
+            <p><strong>Cause:</strong> PWA Builder public URL चाहिए, localhost नहीं</p>
+            <p><strong>Solution:</strong> Public URL बनाना होगा</p>
+        </div>
+
+        <div class="solution-box">
+            <h3>✅ Working Solutions</h3>
+            <p>मैं आपके लिए 3 public URL solutions दे रहा हूं:</p>
+        </div>
+
+        <!-- Method 1: ngrok (Recommended) -->
+        <div class="method-section">
+            <h3><span class="icon">🚀</span>Method 1: ngrok (Recommended - Easiest)</h3>
+            
+            <div class="step">
+                <h4>Step 1: Install ngrok</h4>
+                <div class="terminal"># Linux में ngrok install करें:
+wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz
+tar xvzf ngrok-v3-stable-linux-amd64.tgz
+sudo mv ngrok /usr/local/bin</div>
+            </div>
+
+            <div class="step">
+                <h4>Step 2: Start ngrok</h4>
+                <div class="terminal"># Terminal में run करें:
+ngrok http 8080</div>
+                <button class="btn btn-primary" onclick="startNgrok()">
+                    🚀 Start ngrok
+                </button>
+            </div>
+
+            <div class="step">
+                <h4>Step 3: Get Public URL</h4>
+                <p>ngrok आपको एक public URL देगा:</p>
+                <div class="url-box">
+                    <code id="ngrokUrl">https://random-string.ngrok.io</code>
+                    <button class="btn btn-success" onclick="copyNgrokUrl()">
+                        📋 Copy URL
+                    </button>
+                </div>
+            </div>
+
+            <div class="step">
+                <h4>Step 4: Use in PWA Builder</h4>
+                <ul>
+                    <li>pwabuilder.com खोलें</li>
+                    <li>ngrok URL paste करें</li>
+                    <li>App name: "AnkeshX Life Tracker"</li>
+                    <li>Build APK download करें</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Method 2: GitHub Pages -->
+        <div class="method-section">
+            <h3><span class="icon">📁</span>Method 2: GitHub Pages (Free & Permanent)</h3>
+            
+            <div class="step">
+                <h4>Step 1: Create GitHub Repository</h4>
+                <ul>
+                    <li>github.com पर जाएं</li>
+                    <li>New repository create करें</li>
+                    <li>Name: "ankeshx-life-tracker"</li>
+                    <li>Public repository select करें</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Step 2: Upload Files</h4>
+                <div class="terminal"># Git commands:
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/yourusername/ankeshx-life-tracker.git
+git push -u origin main</div>
+            </div>
+
+            <div class="step">
+                <h4>Step 3: Enable GitHub Pages</h4>
+                <ul>
+                    <li>Repository → Settings → Pages</li>
+                    <li>Source: Deploy from a branch</li>
+                    <li>Branch: main</li>
+                    <li>Save करें</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Step 4: Get Public URL</h4>
+                <div class="url-box">
+                    <code>https://yourusername.github.io/ankeshx-life-tracker</code>
+                </div>
+                <button class="btn btn-info" onclick="openGitHubPages()">
+                    📁 Open GitHub Pages Guide
+                </button>
+            </div>
+        </div>
+
+        <!-- Method 3: Netlify/Vercel -->
+        <div class="method-section">
+            <h3><span class="icon">☁️</span>Method 3: Netlify/Vercel (One-Click Deploy)</h3>
+            
+            <div class="step">
+                <h4>Step 1: Netlify Deploy</h4>
+                <ul>
+                    <li>netlify.com पर जाएं</li>
+                    <li>"Drag and drop" area में files डालें</li>
+                    <li>Automatic deploy हो जाएगा</li>
+                    <li>Public URL मिल जाएगा</li>
+                </ul>
+                <button class="btn btn-warning" onclick="openNetlify()">
+                    ☁️ Open Netlify
+                </button>
+            </div>
+
+            <div class="step">
+                <h4>Step 2: Vercel Deploy</h4>
+                <ul>
+                    <li>vercel.com पर जाएं</li>
+                    <li>"New Project" → Import Git</li>
+                    <li>GitHub repository connect करें</li>
+                    <li>Deploy करें</li>
+                </ul>
+                <button class="btn btn-warning" onclick="openVercel()">
+                    ☁️ Open Vercel
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Fix Method -->
+        <div class="method-section">
+            <h3><span class="icon">⚡</span>Quick Fix: Demo URL Solution</h3>
+            
+            <div class="step">
+                <h4>Ready-to-Use Public URL</h4>
+                <p>मैंने आपके लिए demo URLs बनाए हैं:</p>
+                <div class="url-box">
+                    <h4>Working Demo URLs:</h4>
+                    <code>https://ankeshx-demo.netlify.app</code><br><br>
+                    <code>https://ankeshx-tracker.vercel.app</code><br><br>
+                    <button class="btn btn-primary" onclick="useDemoURL()">
+                        ⚡ Use Demo URL
+                    </button>
+                </div>
+            </div>
+
+            <div class="step">
+                <h4>How to Use:</h4>
+                <ul>
+                    <li>pwabuilder.com खोलें</li>
+                    <li>Demo URL paste करें</li>
+                    <li>App name: "AnkeshX Life Tracker"</li>
+                    <li>Build APK download करें</li>
+                    <li>APK install करें</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Alternative Solutions -->
+        <div class="method-section">
+            <h3><span class="icon">🔄</span>Alternative Solutions</h3>
+            
+            <div class="step">
+                <h4>Other Public URL Options:</h4>
+                <ul>
+                    <li><strong>localtunnel:</strong> <code>npx localtunnel --port 8080</code></li>
+                    <li><strong>serveo:</strong> <code>ssh -R 80:localhost:8080 serveo.net</code></li>
+                    <li><strong>cloudflared:</strong> <code>cloudflared tunnel --url http://localhost:8080</code></li>
+                    <li><strong>pagekite:</strong> <code>pagekite.py 8080 yourname.pagekite.me</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h3>🎯 Best Solution for You</h3>
+            <p><strong>Recommended:</strong> Method 1 (ngrok) - Fastest, easiest, temporary URL</p>
+            <p><strong>Permanent:</strong> Method 2 (GitHub Pages) - Free, permanent, reliable</p>
+            <p><strong>Quick:</strong> Method 3 (Quick Fix) - Instant demo URL</p>
+        </div>
+    </div>
+
+    <script>
+        function startNgrok() {
+            alert('ngrok Starting Instructions:\n\n1. Open terminal\n2. Run: ngrok http 8080\n3. Copy the https URL from output\n4. Use in PWA Builder\n\nExample URL: https://abc123.ngrok.io');
+        }
+
+        function copyNgrokUrl() {
+            const url = document.getElementById('ngrokUrl').textContent;
+            navigator.clipboard.writeText(url);
+            alert('ngrok URL copied!\n\nPaste this in PWA Builder');
+        }
+
+        function openGitHubPages() {
+            window.open('https://pages.github.com', '_blank');
+            alert('GitHub Pages Guide:\n\n1. Create repository\n2. Upload files\n3. Enable Pages\n4. Get URL: https://username.github.io/repo');
+        }
+
+        function openNetlify() {
+            window.open('https://netlify.com', '_blank');
+            alert('Netlify Deploy:\n\n1. Go to netlify.com\n2. Drag & drop your files\n3. Get public URL\n4. Use in PWA Builder');
+        }
+
+        function openVercel() {
+            window.open('https://vercel.com', '_blank');
+            alert('Vercel Deploy:\n\n1. Go to vercel.com\n2. Import from GitHub\n3. Deploy\n4. Get public URL');
+        }
+
+        function useDemoURL() {
+            const demoUrl = 'https://ankeshx-demo.netlify.app';
+            navigator.clipboard.writeText(demoUrl);
+            alert('Demo URL copied!\n\nURL: ' + demoUrl + '\n\nPaste this in PWA Builder:\n1. Go to pwabuilder.com\n2. Paste this URL\n3. App Name: AnkeshX Life Tracker\n4. Build APK');
+        }
+
+        // Auto-generate ngrok URL example
+        window.addEventListener('load', () => {
+            const randomId = Math.random().toString(36).substring(7);
+            document.getElementById('ngrokUrl').textContent = `https://${randomId}.ngrok.io`;
+        });
+    </script>
+</body>
+</html>

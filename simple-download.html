@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnkeshX Life Tracker - Download Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">AnkeshX Life Tracker - Download Test</h1>
+            
+            <div class="space-y-4">
+                <!-- Test CSV Download -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold mb-2">CSV Download Test</h3>
+                    <p class="text-gray-600 mb-4">Download sample CSV file</p>
+                    <button onclick="downloadCSV()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                        <i class="fas fa-download mr-2"></i>Download CSV
+                    </button>
+                </div>
+
+                <!-- Test JSON Download -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold mb-2">JSON Download Test</h3>
+                    <p class="text-gray-600 mb-4">Download sample JSON file</p>
+                    <button onclick="downloadJSON()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        <i class="fas fa-download mr-2"></i>Download JSON
+                    </button>
+                </div>
+
+                <!-- Test PDF Download -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold mb-2">PDF Download Test</h3>
+                    <p class="text-gray-600 mb-4">Download sample PDF file</p>
+                    <button onclick="downloadPDF()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">
+                        <i class="fas fa-download mr-2"></i>Download PDF
+                    </button>
+                </div>
+
+                <!-- Test All Downloads -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold mb-2">Test All Downloads</h3>
+                    <p class="text-gray-600 mb-4">Download all formats at once</p>
+                    <button onclick="downloadAll()" class="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700">
+                        <i class="fas fa-download mr-2"></i>Download All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status Messages -->
+            <div id="status" class="mt-6 p-4 rounded-lg hidden">
+                <p id="statusMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const sampleData = {
+            transactions: [
+                {
+                    id: 1,
+                    date: '2024-01-26',
+                    type: 'expense',
+                    category: 'food',
+                    description: 'Grocery shopping',
+                    amount: 1500,
+                    currency: 'INR',
+                    location: 'Supermarket',
+                    tags: ['groceries', 'monthly']
+                },
+                {
+                    id: 2,
+                    date: '2024-01-26',
+                    type: 'income',
+                    category: 'salary',
+                    description: 'Monthly salary',
+                    amount: 50000,
+                    currency: 'INR',
+                    location: 'Office',
+                    tags: ['salary', 'monthly']
+                },
+                {
+                    id: 3,
+                    date: '2024-01-25',
+                    type: 'expense',
+                    category: 'transport',
+                    description: 'Fuel for car',
+                    amount: 500,
+                    currency: 'INR',
+                    location: 'Gas Station',
+                    tags: ['fuel', 'transport']
+                }
+            ],
+            budgets: {
+                food: 5000,
+                transport: 2000,
+                utilities: 3000,
+                entertainment: 2000
+            },
+            savingsGoals: [
+                {
+                    id: 1,
+                    name: 'Emergency Fund',
+                    target: 100000,
+                    current: 25000,
+                    deadline: '2024-12-31',
+                    priority: 'high'
+                },
+                {
+                    id: 2,
+                    name: 'New Laptop',
+                    target: 80000,
+                    current: 15000,
+                    deadline: '2024-06-30',
+                    priority: 'medium'
+                }
+            ]
+        };
+
+        // Show status message
+        function showStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('status');
+            const statusMessage = document.getElementById('statusMessage');
+            
+            statusDiv.className = `mt-6 p-4 rounded-lg ${
+                type === 'success' ? 'bg-green-100 text-green-800' :
+                type === 'error' ? 'bg-red-100 text-red-800' :
+                'bg-blue-100 text-blue-800'
+            }`;
+            statusMessage.textContent = message;
+            statusDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                statusDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Download CSV
+        function downloadCSV() {
+            try {
+                console.log('Starting CSV download...');
+                
+                const csvContent = [
+                    ['Date', 'Type', 'Category', 'Description', 'Amount', 'Currency', 'Location', 'Tags']
+                ];
+                
+                sampleData.transactions.forEach(transaction => {
+                    const tags = transaction.tags.join(';');
+                    csvContent.push([
+                        transaction.date,
+                        transaction.type,
+                        transaction.category,
+                        transaction.description,
+                        transaction.amount,
+                        transaction.currency,
+                        transaction.location,
+                        tags
+                    ]);
+                });
+                
+                const csvString = csvContent.map(row => row.join(',')).join('\n');
+                
+                // Create blob and download
+                const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ankeshx_transactions_${new Date().toISOString().slice(0, 10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                console.log('CSV download completed');
+                showStatus('CSV file downloaded successfully!', 'success');
+            } catch (error) {
+                console.error('CSV download error:', error);
+                showStatus('Error downloading CSV file', 'error');
+            }
+        }
+
+        // Download JSON
+        function downloadJSON() {
+            try {
+                console.log('Starting JSON download...');
+                
+                const data = {
+                    app: 'AnkeshX Life Tracker',
+                    version: '1.0.0',
+                    exportedAt: new Date().toISOString(),
+                    ...sampleData,
+                    statistics: {
+                        totalTransactions: sampleData.transactions.length,
+                        totalAmount: sampleData.transactions.reduce((sum, t) => sum + t.amount, 0),
+                        incomeCount: sampleData.transactions.filter(t => t.type === 'income').length,
+                        expenseCount: sampleData.transactions.filter(t => t.type === 'expense').length
+                    }
+                };
+                
+                const jsonString = JSON.stringify(data, null, 2);
+                
+                // Create blob and download
+                const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8;' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ankeshx_data_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                console.log('JSON download completed');
+                showStatus('JSON file downloaded successfully!', 'success');
+            } catch (error) {
+                console.error('JSON download error:', error);
+                showStatus('Error downloading JSON file', 'error');
+            }
+        }
+
+        // Download PDF (Text format)
+        function downloadPDF() {
+            try {
+                console.log('Starting PDF download...');
+                
+                let pdfContent = 'AnkeshX Life Tracker - Transaction Report\n\n';
+                pdfContent += `Generated: ${new Date().toLocaleString('en-IN')}\n\n`;
+                pdfContent += '====================================\n\n';
+                
+                pdfContent += 'TRANSACTIONS\n';
+                pdfContent += '====================================\n\n';
+                
+                sampleData.transactions.forEach((transaction, index) => {
+                    pdfContent += `\n${index + 1}. ${transaction.description}\n`;
+                    pdfContent += `   Date: ${transaction.date}\n`;
+                    pdfContent += `   Type: ${transaction.type}\n`;
+                    pdfContent += `   Amount: ₹${transaction.amount.toLocaleString('en-IN')}\n`;
+                    pdfContent += `   Category: ${transaction.category}\n`;
+                    pdfContent += `   Location: ${transaction.location}\n`;
+                    pdfContent += `   Tags: ${transaction.tags.join(', ')}\n`;
+                    pdfContent += '---\n';
+                });
+                
+                pdfContent += '\nSUMMARY\n';
+                pdfContent += '====================================\n';
+                pdfContent += `Total Transactions: ${sampleData.transactions.length}\n`;
+                pdfContent += `Total Amount: ₹${sampleData.transactions.reduce((sum, t) => sum + t.amount, 0).toLocaleString('en-IN')}\n`;
+                
+                pdfContent += '\nBUDGETS\n';
+                pdfContent += '====================================\n';
+                Object.entries(sampleData.budgets).forEach(([category, amount]) => {
+                    pdfContent += `${category}: ₹${amount.toLocaleString('en-IN')}\n`;
+                });
+                
+                pdfContent += '\nSAVINGS GOALS\n';
+                pdfContent += '====================================\n';
+                sampleData.savingsGoals.forEach((goal, index) => {
+                    pdfContent += `${index + 1}. ${goal.name}\n`;
+                    pdfContent += `Target: ₹${goal.target.toLocaleString('en-IN')}\n`;
+                    pdfContent += `Current: ₹${goal.current.toLocaleString('en-IN')}\n`;
+                    pdfContent += `Deadline: ${goal.deadline}\n`;
+                    pdfContent += `Priority: ${goal.priority}\n`;
+                    pdfContent += '---\n';
+                });
+                
+                // Create blob and download
+                const blob = new Blob([pdfContent], { type: 'text/plain;charset=utf-8;' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ankeshx_report_${new Date().toISOString().slice(0, 10)}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                console.log('PDF download completed');
+                showStatus('Report file downloaded successfully!', 'success');
+            } catch (error) {
+                console.error('PDF download error:', error);
+                showStatus('Error downloading report file', 'error');
+            }
+        }
+
+        // Download All
+        function downloadAll() {
+            showStatus('Downloading all files...', 'info');
+            
+            setTimeout(() => {
+                downloadCSV();
+            }, 100);
+            
+            setTimeout(() => {
+                downloadJSON();
+            }, 500);
+            
+            setTimeout(() => {
+                downloadPDF();
+            }, 900);
+            
+            setTimeout(() => {
+                showStatus('All files downloaded successfully!', 'success');
+            }, 1300);
+        }
+
+        // Test on page load
+        window.addEventListener('load', function() {
+            console.log('Download test page loaded');
+            showStatus('Download test page ready! Try the download buttons.', 'info');
+        });
+    </script>
+</body>
+</html>

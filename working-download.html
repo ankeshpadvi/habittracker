@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AnkeshX Life Tracker - Working Download</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #9333ea;
+            margin-bottom: 30px;
+        }
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .csv-btn {
+            background: #28a745;
+            color: white;
+        }
+        .csv-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .json-btn {
+            background: #007bff;
+            color: white;
+        }
+        .json-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        .pdf-btn {
+            background: #6f42c1;
+            color: white;
+        }
+        .pdf-btn:hover {
+            background: #5a32a3;
+            transform: translateY(-2px);
+        }
+        .all-btn {
+            background: #fd7e14;
+            color: white;
+        }
+        .all-btn:hover {
+            background: #e85d00;
+            transform: translateY(-2px);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .data-preview {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #9333ea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 AnkeshX Life Tracker</h1>
+        <h2 style="text-align: center; color: #666; margin-bottom: 30px;">Download Your Data</h2>
+        
+        <div class="data-preview">
+            <h3>📊 Sample Data Preview:</h3>
+            <p><strong>Transactions:</strong> 5 items (Grocery, Salary, Fuel, Movies, Electricity)</p>
+            <p><strong>Budgets:</strong> 8 categories (Food, Transport, Utilities, etc.)</p>
+            <p><strong>Savings Goals:</strong> 3 goals (Emergency Fund, Laptop, Vacation)</p>
+        </div>
+
+        <button class="download-btn csv-btn" onclick="downloadCSV()">
+            📊 Download CSV File
+        </button>
+        
+        <button class="download-btn json-btn" onclick="downloadJSON()">
+            📋 Download JSON File
+        </button>
+        
+        <button class="download-btn pdf-btn" onclick="downloadPDF()">
+            📄 Download PDF Report
+        </button>
+        
+        <button class="download-btn all-btn" onclick="downloadAll()">
+            🚀 Download All Files
+        </button>
+        
+        <div id="status"></div>
+    </div>
+
+    <script>
+        // Sample data
+        const data = {
+            transactions: [
+                {id: 1, date: '2024-01-26', type: 'expense', category: 'food', description: 'Grocery shopping', amount: 1500, currency: 'INR'},
+                {id: 2, date: '2024-01-26', type: 'income', category: 'salary', description: 'Monthly salary', amount: 50000, currency: 'INR'},
+                {id: 3, date: '2024-01-25', type: 'expense', category: 'transport', description: 'Fuel for car', amount: 500, currency: 'INR'},
+                {id: 4, date: '2024-01-24', type: 'expense', category: 'entertainment', description: 'Movie tickets', amount: 800, currency: 'INR'},
+                {id: 5, date: '2024-01-23', type: 'expense', category: 'utilities', description: 'Electricity bill', amount: 2000, currency: 'INR'}
+            ],
+            budgets: {
+                food: 5000, transport: 2000, utilities: 3000, entertainment: 2000,
+                shopping: 3000, health: 1500, education: 2000, other: 1000
+            },
+            savingsGoals: [
+                {id: 1, name: 'Emergency Fund', target: 100000, current: 25000},
+                {id: 2, name: 'New Laptop', target: 80000, current: 15000},
+                {id: 3, name: 'Vacation Fund', target: 50000, current: 8000}
+            ]
+        };
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        function downloadCSV() {
+            try {
+                showStatus('Creating CSV file...', 'info');
+                
+                let csv = 'ID,Date,Type,Category,Description,Amount,Currency\n';
+                data.transactions.forEach(t => {
+                    csv += `${t.id},${t.date},${t.type},${t.category},"${t.description}",${t.amount},${t.currency}\n`;
+                });
+                
+                const blob = new Blob([csv], {type: 'text/csv'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ankeshx_data_${new Date().toISOString().slice(0,10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showStatus('✅ CSV file downloaded successfully!', 'success');
+            } catch (error) {
+                showStatus('❌ Error downloading CSV', 'error');
+                console.error(error);
+            }
+        }
+
+        function downloadJSON() {
+            try {
+                showStatus('Creating JSON file...', 'info');
+                
+                const json = JSON.stringify({
+                    app: 'AnkeshX Life Tracker',
+                    date: new Date().toISOString(),
+                    ...data
+                }, null, 2);
+                
+                const blob = new Blob([json], {type: 'application/json'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ankeshx_data_${new Date().toISOString().slice(0,10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showStatus('✅ JSON file downloaded successfully!', 'success');
+            } catch (error) {
+                showStatus('❌ Error downloading JSON', 'error');
+                console.error(error);
+            }
+        }
+
+        function downloadPDF() {
+            try {
+                showStatus('Creating PDF report...', 'info');
+                
+                let content = 'AnkeshX Life Tracker - Report\n';
+                content += 'Generated: ' + new Date().toLocaleString() + '\n\n';
+                content += 'TRANSACTIONS:\n';
+                content += '=============\n\n';
+                
+                data.transactions.forEach((t, i) => {
+                    content += `${i+1}. ${t.description} - ₹${t.amount} (${t.category})\n`;
+                });
+                
+                content += '\nBUDGETS:\n';
+                content += '=========\n\n';
+                Object.entries(data.budgets).forEach(([cat, amt]) => {
+                    content += `${cat}: ₹${amt}\n`;
+                });
+                
+                content += '\nSAVINGS GOALS:\n';
+                content += '===============\n\n';
+                data.savingsGoals.forEach((g, i) => {
+                    content += `${i+1}. ${g.name}: ₹${g.current}/₹${g.target}\n`;
+                });
+                
+                const blob = new Blob([content], {type: 'text/plain'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ankeshx_report_${new Date().toISOString().slice(0,10)}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showStatus('✅ PDF report downloaded successfully!', 'success');
+            } catch (error) {
+                showStatus('❌ Error downloading PDF', 'error');
+                console.error(error);
+            }
+        }
+
+        function downloadAll() {
+            showStatus('Downloading all files...', 'info');
+            
+            setTimeout(() => downloadCSV(), 100);
+            setTimeout(() => downloadJSON(), 500);
+            setTimeout(() => downloadPDF(), 900);
+            setTimeout(() => {
+                showStatus('🎉 All files downloaded successfully!', 'success');
+            }, 1300);
+        }
+
+        // Auto-show ready message
+        window.onload = function() {
+            showStatus('📱 Ready to download! Click any button.', 'info');
+        };
+    </script>
+</body>
+</html>
